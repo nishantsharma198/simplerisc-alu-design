@@ -1,0 +1,14 @@
+.DS_Store
+
+# Build/simulation artifacts
+*.vcd
+*.vvp
+*.o
+*.out
+
+# Generated synthesis logs/results
+synthesis_logs/
+
+# Temporary files
+*.tmp
+*.bak

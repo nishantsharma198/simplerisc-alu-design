@@ -1,0 +1,25 @@
+WARNING: rtl/imem.v:10: $readmemh(program.hex): Not enough words in the file for the requested range [0:1023].
+VCD info: dumpfile wave.vcd opened for output.
+==== Final register file ====
+r0 = 00000000 (0)
+r1 = ffffffec (-20)
+r2 = 00000003 (3)
+r3 = fffffffa (-6)
+r4 = fffffffe (-2)
+r5 = f00ff00f (-267390961)
+r6 = f00ff00f (-267390961)
+r7 = 00ff00ff (16711935)
+r8 = 00ff00ff (16711935)
+r9 = 00000003 (3)
+r10 = 00000006 (6)
+r11 = 00000002 (2)
+r12 = 00000000 (0)
+r13 = 00000000 (0)
+r14 = 00000000 (0)
+r15 = 00000148 (328)
+==== Data memory[0] (load/store round-trip proof) ====
+dmem[0] = 000004d2
+======================================================
+SELF-CHECK RESULT: ALL PROGRAM TESTS PASSED (r13 fail-count = 0)
+======================================================
+tb/tb_simplerisc.v:30: $finish called at 4045000 (1ps)
