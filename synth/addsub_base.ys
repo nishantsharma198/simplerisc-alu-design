@@ -1,0 +1,9 @@
+# Synthesize ONLY the ADD/SUB/SLT datapath (addsub_slt_base) to generic gates.
+read_verilog -I rtl rtl/alu_baseline.v
+hierarchy -top addsub_slt_base
+proc; flatten; opt
+techmap; opt
+abc -g cmos2
+opt_clean
+stat
+ltp -noff

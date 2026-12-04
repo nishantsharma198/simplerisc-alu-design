@@ -1,0 +1,9 @@
+# Reference: behavioral placeholder ADD/SUB/SLT (operators, not ripple).
+read_verilog synth/addsub_behav.v
+hierarchy -top addsub_slt_behav
+proc; flatten; opt
+techmap; opt
+abc -g cmos2
+opt_clean
+stat
+ltp -noff

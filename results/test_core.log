@@ -1,0 +1,7 @@
+WARNING: rtl/imem.v:10: $readmemh(program.hex): Not enough words in the file for the requested range [0:1023].
+VCD info: dumpfile wave.vcd opened for output.
+r13 (program's own fail counter) = 0
+dmem[0] = 000004d2 (load/store round trip)
+CORE CHECKS PASS 17/17
+CORE PASS 11/11
+tb/tb_simplerisc.v:68: $finish called at 4045000 (1ps)

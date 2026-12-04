@@ -1,0 +1,7 @@
+==== directed edge cases ====
+==== randomized regression (100 vectors) ====
+==================================================
+DIVIDER PASS 108/108
+RESULT: ALL TESTS PASSED
+==================================================
+tb/tb_div_iterative.v:91: $finish called at 37496000 (1ps)

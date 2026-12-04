@@ -23,7 +23,18 @@
   report's timing/area tables, including a side-by-side baseline synthesis
   of the original placeholder ALU for comparison.
 
-## How to reproduce every result
+## Quick start (current flow)
+
+```bash
+make test    # ALU 531/531, ALU baseline, divider 108/108, core 11/11
+make synth   # ADD/SUB/SLT datapath: new vs ripple baseline -> results/
+```
+
+Honest claim-vs-measured table: `results/SUMMARY.md`. Interview prep:
+`docs/INTERVIEW_NOTES.md`. Note: `synthesis_logs/` is an older run (Yosys 0.33)
+whose probe sources are not in this repo; use `results/` instead.
+
+## How to reproduce every result (older manual flow)
 
 Requires `iverilog` and `yosys` (both open-source, `apt install iverilog
 yosys` on Debian/Ubuntu).

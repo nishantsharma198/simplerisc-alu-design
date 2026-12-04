@@ -1,0 +1,519 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+
+-- Executing script file `synth/addsub_base.ys' --
+
+1. Executing Verilog-2005 frontend: rtl/alu_baseline.v
+Parsing Verilog input from `rtl/alu_baseline.v' to AST representation.
+Generating RTLIL representation for module `\ripple_adder32'.
+Generating RTLIL representation for module `\addsub_slt_base'.
+Generating RTLIL representation for module `\alu_baseline'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \addsub_slt_base
+Used module:     \ripple_adder32
+
+2.2. Analyzing design hierarchy..
+Top module:  \addsub_slt_base
+Used module:     \ripple_adder32
+Removing unused module `\alu_baseline'.
+Removed 1 unused modules.
+
+3. Executing PROC pass (convert processes to netlists).
+
+3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Removed a total of 0 dead cases.
+
+3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 0 redundant assignments.
+Promoted 0 assignments to connections.
+
+3.4. Executing PROC_INIT pass (extract init attributes).
+
+3.5. Executing PROC_ARST pass (detect async resets in processes).
+
+3.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+
+3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+
+3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+3.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module addsub_slt_base.
+<suppressed ~1 debug messages>
+Optimizing module ripple_adder32.
+
+4. Executing FLATTEN pass (flatten design).
+Deleting now unused module ripple_adder32.
+<suppressed ~3 debug messages>
+
+5. Executing OPT pass (performing simple optimizations).
+
+5.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module addsub_slt_base.
+<suppressed ~7 debug messages>
+
+5.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\addsub_slt_base'.
+Computing hashes of 586 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 489 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 425 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 423 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 421 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 420 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 418 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 417 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 415 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 414 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 412 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 411 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 409 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 408 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 406 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 405 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 403 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 402 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 400 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 399 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 397 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 396 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 394 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 393 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 391 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 390 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 388 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 387 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 385 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 384 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 382 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 381 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 379 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 378 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 376 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 375 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 373 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 372 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 370 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 369 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 367 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 366 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 364 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 363 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 361 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 360 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 358 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 357 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 355 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 354 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 352 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 351 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 349 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 348 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 346 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 345 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 343 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 342 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 340 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 339 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 337 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 336 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 334 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 333 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 331 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 330 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+<suppressed ~768 debug messages>
+Removed a total of 256 cells.
+
+5.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \addsub_slt_base..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+5.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \addsub_slt_base.
+Performed a total of 0 changes.
+
+5.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\addsub_slt_base'.
+Computing hashes of 330 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Removed a total of 0 cells.
+
+5.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \addsub_slt_base..
+Removed 6 unused cells and 402 unused wires.
+<suppressed ~7 debug messages>
+
+5.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module addsub_slt_base.
+
+5.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+5.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \addsub_slt_base..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~3 debug messages>
+
+5.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \addsub_slt_base.
+Performed a total of 0 changes.
+
+5.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\addsub_slt_base'.
+Computing hashes of 324 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Removed a total of 0 cells.
+
+5.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+5.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \addsub_slt_base..
+
+5.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module addsub_slt_base.
+
+5.16. Finished fast OPT passes. (There is nothing left to do.)
+
+6. Executing TECHMAP pass (map to technology primitives).
+
+6.1. Executing Verilog-2005 frontend: /opt/homebrew/Cellar/yosys/0.71/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/Cellar/yosys/0.71/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+6.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $or.
+No more expansions possible.
+<suppressed ~398 debug messages>
+
+7. Executing OPT pass (performing simple optimizations).
+
+7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module addsub_slt_base.
+
+7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\addsub_slt_base'.
+Computing hashes of 447 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Computing hashes of 446 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+<suppressed ~3 debug messages>
+Removed a total of 1 cells.
+
+7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \addsub_slt_base..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \addsub_slt_base.
+Performed a total of 0 changes.
+
+7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\addsub_slt_base'.
+Computing hashes of 446 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Removed a total of 0 cells.
+
+7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \addsub_slt_base..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module addsub_slt_base.
+
+7.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+7.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \addsub_slt_base..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+7.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \addsub_slt_base.
+Performed a total of 0 changes.
+
+7.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\addsub_slt_base'.
+Computing hashes of 446 cells of `\addsub_slt_base'.
+Finding duplicate cells in `\addsub_slt_base'.
+Removed a total of 0 cells.
+
+7.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+7.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \addsub_slt_base..
+
+7.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module addsub_slt_base.
+
+7.16. Finished fast OPT passes. (There is nothing left to do.)
+
+8. Executing ABC pass (technology mapping using ABC).
+
+8.1. Summary of detected clock domains:
+  446 cells in clk={ }, en={ }, arst={ }, srst={ }
+
+8.2. Extracting gate netlist of module `\addsub_slt_base' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+8.2.1. Executed ABC.
+Extracted 443 gates and 510 wires to a netlist network with 66 inputs and 34 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+8.2.2. Re-integrating ABC results.
+ABC RESULTS:              NAND cells:      306
+ABC RESULTS:               NOR cells:      363
+ABC RESULTS:               NOT cells:      128
+ABC RESULTS:        internal signals:      410
+ABC RESULTS:           input signals:       66
+ABC RESULTS:          output signals:       34
+Removing temp directory.
+Removing global temp directory.
+
+9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \addsub_slt_base..
+Removed 0 unused cells and 302 unused wires.
+<suppressed ~11 debug messages>
+
+10. Printing statistics.
+
+=== addsub_slt_base ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      785 wires
+     1099 wire bits
+       22 public wires
+      336 public wire bits
+        6 ports
+      100 port bits
+      800 cells
+      306   $_NAND_
+      363   $_NOR_
+      128   $_NOT_
+        3   $scopeinfo
+
+11. Executing LTP pass (find longest path).
+
+Longest topological path in addsub_slt_base (length=68):
+    0: \b [1]
+    1: $abc$689$new_n164 (via $abc$689$blif$689$63)
+    2: $abc$689$new_n375 (via $abc$689$blif$689$274)
+    3: $abc$689$new_n377 (via $abc$689$blif$689$276)
+    4: $abc$689$new_n379 (via $abc$689$blif$689$278)
+    5: $abc$689$new_n381 (via $abc$689$blif$689$280)
+    6: $abc$689$new_n383 (via $abc$689$blif$689$282)
+    7: $abc$689$new_n385 (via $abc$689$blif$689$284)
+    8: $abc$689$new_n387 (via $abc$689$blif$689$286)
+    9: $abc$689$new_n389 (via $abc$689$blif$689$288)
+   10: $abc$689$new_n391 (via $abc$689$blif$689$290)
+   11: $abc$689$new_n393 (via $abc$689$blif$689$292)
+   12: $abc$689$new_n395 (via $abc$689$blif$689$294)
+   13: $abc$689$new_n397 (via $abc$689$blif$689$296)
+   14: $abc$689$new_n399 (via $abc$689$blif$689$298)
+   15: $abc$689$new_n401 (via $abc$689$blif$689$300)
+   16: $abc$689$new_n403 (via $abc$689$blif$689$302)
+   17: $abc$689$new_n405 (via $abc$689$blif$689$304)
+   18: $abc$689$new_n407 (via $abc$689$blif$689$306)
+   19: $abc$689$new_n409 (via $abc$689$blif$689$308)
+   20: $abc$689$new_n411 (via $abc$689$blif$689$310)
+   21: $abc$689$new_n413 (via $abc$689$blif$689$312)
+   22: $abc$689$new_n415 (via $abc$689$blif$689$314)
+   23: $abc$689$new_n417 (via $abc$689$blif$689$316)
+   24: $abc$689$new_n419 (via $abc$689$blif$689$318)
+   25: $abc$689$new_n421 (via $abc$689$blif$689$320)
+   26: $abc$689$new_n423 (via $abc$689$blif$689$322)
+   27: $abc$689$new_n425 (via $abc$689$blif$689$324)
+   28: $abc$689$new_n427 (via $abc$689$blif$689$326)
+   29: $abc$689$new_n429 (via $abc$689$blif$689$328)
+   30: $abc$689$new_n431 (via $abc$689$blif$689$330)
+   31: $abc$689$new_n433 (via $abc$689$blif$689$332)
+   32: $abc$689$new_n435 (via $abc$689$blif$689$334)
+   33: $abc$689$new_n437 (via $abc$689$blif$689$336)
+   34: $abc$689$new_n439 (via $abc$689$blif$689$338)
+   35: $abc$689$new_n441 (via $abc$689$blif$689$340)
+   36: $abc$689$new_n443 (via $abc$689$blif$689$342)
+   37: $abc$689$new_n445 (via $abc$689$blif$689$344)
+   38: $abc$689$new_n447 (via $abc$689$blif$689$346)
+   39: $abc$689$new_n449 (via $abc$689$blif$689$348)
+   40: $abc$689$new_n451 (via $abc$689$blif$689$350)
+   41: $abc$689$new_n453 (via $abc$689$blif$689$352)
+   42: $abc$689$new_n455 (via $abc$689$blif$689$354)
+   43: $abc$689$new_n457 (via $abc$689$blif$689$356)
+   44: $abc$689$new_n459 (via $abc$689$blif$689$358)
+   45: $abc$689$new_n461 (via $abc$689$blif$689$360)
+   46: $abc$689$new_n463 (via $abc$689$blif$689$362)
+   47: $abc$689$new_n465 (via $abc$689$blif$689$364)
+   48: $abc$689$new_n467 (via $abc$689$blif$689$366)
+   49: $abc$689$new_n469 (via $abc$689$blif$689$368)
+   50: $abc$689$new_n471 (via $abc$689$blif$689$370)
+   51: $abc$689$new_n473 (via $abc$689$blif$689$372)
+   52: $abc$689$new_n475 (via $abc$689$blif$689$374)
+   53: $abc$689$new_n477 (via $abc$689$blif$689$376)
+   54: $abc$689$new_n479 (via $abc$689$blif$689$378)
+   55: $abc$689$new_n481 (via $abc$689$blif$689$380)
+   56: $abc$689$new_n483 (via $abc$689$blif$689$382)
+   57: $abc$689$new_n485 (via $abc$689$blif$689$384)
+   58: $abc$689$new_n487 (via $abc$689$blif$689$386)
+   59: $abc$689$new_n489 (via $abc$689$blif$689$388)
+   60: $abc$689$new_n491 (via $abc$689$blif$689$390)
+   61: $abc$689$new_n493 (via $abc$689$blif$689$392)
+   62: $abc$689$new_n496 (via $abc$689$blif$689$395)
+   63: $abc$689$new_n709 (via $abc$689$blif$689$608)
+   64: $abc$689$new_n710 (via $abc$689$blif$689$609)
+   65: $abc$689$new_n712 (via $abc$689$blif$689$611)
+   66: $abc$689$new_n714 (via $abc$689$blif$689$613)
+   67: $abc$689$new_n715 (via $abc$689$blif$689$614)
+   68: \y [31] (via $abc$689$blif$689$615)
+
+End of script. Logfile hash: cd65400903, time: 0.12s, user: 0.05s, system: 0.00s, MEM: 20.34 MB peak
+Yosys 0.71+post (git sha1 5628c13240f670b97aaaca3d47940c4afb8ff572, Release, AppleClang clang++ 21.0.0.21000401)
+Time spent: 67% 1x abc (0 sec), 8% 3x read_verilog (0 sec), ...

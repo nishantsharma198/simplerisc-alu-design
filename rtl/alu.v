@@ -102,6 +102,34 @@ endmodule
 
 
 //=============================================================================
+// addsub_slt_cs
+//   The shared ADD / SUB / SLT datapath: ONE carry-select adder serves all
+//   three ops. SUB = a + ~b + 1. SLT = N xor V of (a - b). It also gives the
+//   cmp flags: E = (a - b == 0), GT = signed(a) > signed(b) = ~(N^V) & ~E.
+//   This is the exact block synthesized in synth/ for the area/depth numbers.
+//   mode: 2'd0 = ADD, 2'd1 = SUB, 2'd2 = SLT (2'd3 also subtracts).
+//=============================================================================
+module addsub_slt_cs(
+    input  wire [31:0] a,
+    input  wire [31:0] b,
+    input  wire [1:0]  mode,
+    output wire [31:0] y,
+    output wire        flag_e,
+    output wire        flag_gt
+);
+    wire        do_sub = |mode;           // SUB and SLT both compute a - b
+    wire [31:0] sum;
+    wire        cout, ovf;
+    cs_adder32 U_CSA(.a(a), .b(b), .sub(do_sub), .sum(sum), .cout(cout), .overflow(ovf));
+
+    wire lt = sum[31] ^ ovf;              // signed a < b  (N xor V)
+    assign flag_e  = ~|sum;               // meaningful when do_sub = 1
+    assign flag_gt = ~lt & ~flag_e;
+    assign y = mode[1] ? {31'd0, lt} : sum;
+endmodule
+
+
+//=============================================================================
 // alu
 //   All operands for every operation are computed in parallel from shared
 //   sub-blocks (one adder/subtractor, one shifter) and the final result is
@@ -115,22 +143,17 @@ module alu(
     input  wire [31:0] b,
     input  wire [3:0]  op,
     output reg  [31:0] y,
-    output wire         zero
+    output wire         zero,
+    output wire         flag_e,   // cmp: a == b   (valid when op = SUB)
+    output wire         flag_gt   // cmp: signed a > b (valid when op = SUB)
 );
     // ---------------- shared adder/subtractor ----------------
-    // Reused by ADD, SUB, and SLT (SLT is derived from a-b, no separate
-    // comparator is instantiated).
-    wire        is_sub = (op == `ALU_SUB) || (op == `ALU_SLT);
-    wire [31:0] add_sub_result;
-    wire        add_sub_cout, add_sub_ovf;
-
-    cs_adder32 U_ADDSUB (
-        .a(a), .b(b), .sub(is_sub),
-        .sum(add_sub_result), .cout(add_sub_cout), .overflow(add_sub_ovf)
-    );
-
-    // signed a<b, derived from the sign of (a-b) corrected for overflow
-    wire slt_result_bit = add_sub_result[31] ^ add_sub_ovf;
+    // ONE carry-select adder for ADD, SUB, SLT and the cmp flags.
+    wire [1:0]  as_mode = (op == `ALU_SLT) ? 2'd2 :
+                          (op == `ALU_SUB) ? 2'd1 : 2'd0;
+    wire [31:0] add_sub_slt;
+    addsub_slt_cs U_ADDSUB(.a(a), .b(b), .mode(as_mode),
+                           .y(add_sub_slt), .flag_e(flag_e), .flag_gt(flag_gt));
 
     // ---------------- shared barrel shifter ----------------
     wire        shift_left  = (op == `ALU_SLL);
@@ -172,12 +195,12 @@ module alu(
     // ---------------- final result mux ----------------
     always @(*) begin
         case (op)
-            `ALU_ADD:  y = add_sub_result;
-            `ALU_SUB:  y = add_sub_result;
+            `ALU_ADD:  y = add_sub_slt;
+            `ALU_SUB:  y = add_sub_slt;
             `ALU_AND:  y = and_result;
             `ALU_OR :  y = or_result;
             `ALU_XOR:  y = xor_result;
-            `ALU_SLT:  y = {31'd0, slt_result_bit};
+            `ALU_SLT:  y = add_sub_slt;
             `ALU_SLL:  y = shift_result;
             `ALU_SRL:  y = shift_result;
             `ALU_SRA:  y = shift_result;

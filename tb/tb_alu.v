@@ -5,12 +5,18 @@ module tb_alu;
     reg  [31:0] a, b;
     reg  [3:0]  op;
     wire [31:0] y;
-    wire        zero;
+    wire        zero, flag_e, flag_gt;
 
-    integer errors = 0;
-    integer checks = 0;
+    integer errors = 0;   // number of failing vectors
+    reg     verbose;
+    integer checks = 0;   // number of vectors run
 
-    alu DUT (.a(a), .b(b), .op(op), .y(y), .zero(zero));
+    // Same testbench checks the new ALU (default) or the baseline (-DBASELINE).
+`ifdef BASELINE
+    alu_baseline DUT (.a(a), .b(b), .op(op), .y(y), .zero(zero), .flag_e(flag_e), .flag_gt(flag_gt));
+`else
+    alu          DUT (.a(a), .b(b), .op(op), .y(y), .zero(zero), .flag_e(flag_e), .flag_gt(flag_gt));
+`endif
 
     // ---------------- reference (behavioral) model ----------------
     function [31:0] ref_model;
@@ -44,21 +50,29 @@ module tb_alu;
         input [3:0]  t_op;
         input [31:0] t_a, t_b;
         reg [31:0] expected;
+        reg        ok;
         begin
             a = t_a; b = t_b; op = t_op;
             #1;
             expected = ref_model(t_a, t_b, t_op);
             checks = checks + 1;
+            ok = 1'b1;
             if (y !== expected) begin
-                errors = errors + 1;
+                ok = 1'b0;
                 $display("FAIL  op=%0d a=%h b=%h  got=%h expected=%h", t_op, t_a, t_b, y, expected);
-            end else begin
-                $display("PASS  op=%0d a=%h b=%h  y=%h", t_op, t_a, t_b, y);
             end
             if ((y == 32'd0) !== zero) begin
-                errors = errors + 1;
+                ok = 1'b0;
                 $display("FAIL  zero flag wrong for op=%0d a=%h b=%h y=%h zero=%b", t_op, t_a, t_b, y, zero);
             end
+            // cmp flags (E, GT) are produced by the shared adder whenever it subtracts
+            if (t_op == `ALU_SUB &&
+                (flag_e !== (t_a == t_b) || flag_gt !== ($signed(t_a) > $signed(t_b)))) begin
+                ok = 1'b0;
+                $display("FAIL  cmp flags wrong a=%h b=%h E=%b GT=%b", t_a, t_b, flag_e, flag_gt);
+            end
+            if (!ok) errors = errors + 1;
+            else if (verbose) $display("PASS  op=%0d a=%h b=%h  y=%h", t_op, t_a, t_b, y);
         end
     endtask
 
@@ -67,6 +81,7 @@ module tb_alu;
     reg [3:0]  rop;
 
     initial begin
+        verbose = $test$plusargs("verbose");
         $display("==== ALU directed edge-case tests ====");
 
         // ADD
@@ -127,7 +142,7 @@ module tb_alu;
         end
 
         $display("==================================================");
-        $display("Total checks: %0d   Errors: %0d", checks, errors);
+        $display("ALU PASS %0d/%0d", checks - errors, checks);
         if (errors == 0) $display("RESULT: ALL TESTS PASSED");
         else              $display("RESULT: %0d TESTS FAILED", errors);
         $display("==================================================");

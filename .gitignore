@@ -12,3 +12,4 @@ synthesis_logs/
 # Temporary files
 *.tmp
 *.bak
+build/

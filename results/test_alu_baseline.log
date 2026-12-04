@@ -1,0 +1,7 @@
+==== ALU directed edge-case tests ====
+==== ALU randomized regression (500 vectors) ====
+==================================================
+ALU(baseline) PASS 531/531
+RESULT: ALL TESTS PASSED
+==================================================
+tb/tb_alu.v:149: $finish called at 531000 (1ps)

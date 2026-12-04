@@ -53,7 +53,7 @@ module tb_div_iterative;
                 $display("FAIL a=%h b=%h  got q=%h r=%h  expected q=%h r=%h",
                           ta, tb, quotient, remainder, exp_q, exp_r);
             end else begin
-                $display("PASS a=%h b=%h  q=%h r=%h", ta, tb, quotient, remainder);
+                if ($test$plusargs("verbose")) $display("PASS a=%h b=%h  q=%h r=%h", ta, tb, quotient, remainder);
             end
         end
     endtask
@@ -84,7 +84,7 @@ module tb_div_iterative;
         end
 
         $display("==================================================");
-        $display("Total checks: %0d  Errors: %0d", checks, errors);
+        $display("DIVIDER PASS %0d/%0d", checks - errors, checks);
         if (errors == 0) $display("RESULT: ALL TESTS PASSED");
         else              $display("RESULT: %0d TESTS FAILED", errors);
         $display("==================================================");

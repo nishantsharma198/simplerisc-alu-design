@@ -50,7 +50,7 @@ module control_unit(
             `OP_NOT: begin alu_op=`ALU_NOT; is_not=1'b1; wb_en=1'b1; end
             `OP_MOV: begin alu_op=`ALU_PASS; is_mov=1'b1; wb_en=1'b1; end
 
-            `OP_CMP: begin is_cmp=1'b1; wb_en=1'b0; end
+            `OP_CMP: begin alu_op=`ALU_SUB; is_cmp=1'b1; wb_en=1'b0; end  // flags come from the shared adder
 
             `OP_LD : begin is_ld=1'b1; alu_op=`ALU_ADD; mem_read=1'b1; wb_en=1'b1; wb_from_mem=1'b1; end
             `OP_ST : begin is_st=1'b1; alu_op=`ALU_ADD; mem_write=1'b1; wb_en=1'b0; end

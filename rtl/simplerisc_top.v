@@ -1,4 +1,3 @@
-// ... full RTL as provided above ...
 `timescale 1ns/1ps
 `include "decode.vh"
 
@@ -63,8 +62,9 @@ module simplerisc_top(
 
     // ==== ALU ====
     wire [31:0] alu_y;
-    wire        alu_zero;
-    alu U_ALU(.a((is_not|is_mov) ? 32'd0 : rs1_rdata), .b(opB), .op(alu_op), .y(alu_y), .zero(alu_zero));
+    wire        alu_zero, alu_e, alu_gt;
+    alu U_ALU(.a((is_not|is_mov) ? 32'd0 : rs1_rdata), .b(opB), .op(alu_op), .y(alu_y), .zero(alu_zero),
+              .flag_e(alu_e), .flag_gt(alu_gt));
 
     // ==== Flags (from CMP only) ====
     reg flag_E, flag_GT;
@@ -73,9 +73,9 @@ module simplerisc_top(
             flag_E  <= 1'b0;
             flag_GT <= 1'b0;
         end else if (is_cmp) begin
-            // Compare rs1 vs (rs2/imm)
-            flag_E  <= (rs1_rdata == opB);
-            flag_GT <= ($signed(rs1_rdata) > $signed(opB));
+            // cmp rs1, (rs2/imm): ALU computes rs1 - opB on the shared adder
+            flag_E  <= alu_e;
+            flag_GT <= alu_gt;
         end
     end
 
